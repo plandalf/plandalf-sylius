@@ -1,0 +1,12 @@
+sylius_twig_hooks:
+    hooks:
+        sylius_shop.homepage.index:
+            plandalf: { template: '@PlandalfPlugin/home.html.twig', priority: 250 }
+        sylius_shop.product.show.content.info.summary:
+            plandalf: { template: '@PlandalfPlugin/product.html.twig', priority: 50 }
+        sylius_shop.product.show.content:
+            plandalf: { template: '@PlandalfPlugin/product_checkout.html.twig', priority: 50 }
+        sylius_shop.base.footer:
+            plandalf: { template: '@PlandalfPlugin/footer.html.twig', priority: 500 }
+        'sylius_shop.base#javascripts':
+            plandalf: { template: '@PlandalfPlugin/script.html.twig', priority: -50 }

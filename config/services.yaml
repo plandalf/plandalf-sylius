@@ -1,0 +1,14 @@
+services:
+    _defaults: { autowire: true, autoconfigure: true }
+    Plandalf\SyliusPlugin\Store: ~
+    Plandalf\SyliusPlugin\Shop:
+        arguments: { $context: '@sylius.context.channel' }
+    Plandalf\SyliusPlugin\Admin:
+        public: true
+        tags:
+            - { name: kernel.event_listener, event: sylius.menu.admin.main, method: menu }
+    # This table belongs to the plugin migration, outside ORM metadata.
+    plandalf.schema_filter:
+        class: Doctrine\Bundle\DoctrineBundle\Dbal\RegexSchemaAssetFilter
+        arguments: ['~^(?!plandalf_element$)~']
+        tags: [doctrine.dbal.schema_filter]

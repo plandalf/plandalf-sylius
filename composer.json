@@ -1,0 +1,13 @@
+{
+    "name": "plandalf/sylius-plandalf-plugin",
+    "type": "sylius-plugin",
+    "description": "Place Plandalf Checkouts and Deadline timers in a Sylius shop.",
+    "license": "MIT",
+    "keywords": ["sylius", "sylius-plugin", "plandalf"],
+    "require": {
+        "php": "^8.2",
+        "sylius/sylius": "~2.2.0 || ~2.3.0"
+    },
+    "autoload": {"psr-4": {"Plandalf\\SyliusPlugin\\": "src/"}},
+    "archive": {"exclude": ["/STORE.md", "/sandbox.sh", "/.sandbox", "/.git*"]}
+}

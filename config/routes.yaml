@@ -1,0 +1,6 @@
+plandalf_admin:
+    path: /%sylius_admin.path_name%/plandalf/{channel}/{action}/{id}
+    controller: Plandalf\SyliusPlugin\Admin::page
+    defaults: { channel: 0, action: settings, id: new }
+    requirements: { channel: '\d+', action: 'settings|edit|delete', id: 'new|[a-f0-9]{16}' }
+    methods: [GET, POST]

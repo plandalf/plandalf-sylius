@@ -1,0 +1,49 @@
+{% extends '@SyliusAdmin/shared/layout/base.html.twig' %}
+{% form_theme form '@SyliusAdmin/shared/form_theme.html.twig' %}
+{% block title %}Plandalf | {{ parent() }}{% endblock %}
+{% block body %}
+    {% include '@SyliusAdmin/shared/crud/common/sidebar.html.twig' %}
+    {% include '@SyliusAdmin/shared/crud/common/navbar.html.twig' %}
+    <main class="page-wrapper">
+        <div class="container-xl py-4">
+            <h1>Plandalf · {{ channels[channel] }}</h1>
+            <nav class="mb-4">Channel
+                {% for code, name in channels %}
+                    <a class="btn {{ code == channel ? 'btn-primary' }}" href="{{ path('plandalf_admin',{channel:code}) }}">{{ name }}</a>
+                {% endfor %}
+            </nav>
+            <div class="card card-body mb-4">
+                {% if action == 'delete' %}
+                    <h2>Delete {{ types[kind] }} for {{ rows[id].slug }}?</h2>
+                {% else %}
+                    <h2>{{ action == 'settings' ? 'Settings' : types[kind] }}</h2>
+                {% endif %}
+                {{ form_start(form) }}
+                {{ form_widget(form) }}
+                <button class="btn {{ action == 'delete' ? 'btn-danger' : 'btn-primary' }}" type="submit">{{ action == 'delete' ? 'Delete' : 'Save' }}</button>
+                {% if action != 'settings' %}<a class="btn" href="{{ path('plandalf_admin',{channel}) }}">Cancel</a>{% endif %}
+                {{ form_end(form) }}
+            </div>
+            {% if action == 'settings' %}
+                <h2>Elements</h2>
+                {% set descriptions = {button:'Open a Plandalf Checkout on click.',checkout:'Display a Plandalf Checkout in the page.',timer:'Show the time remaining until a deadline.'} %}
+                {% for key, title in types %}
+                    <p><a class="btn me-2" href="{{ path('plandalf_admin',{channel,action:'edit',kind:key}) }}">Add {{ title }}</a>{{ descriptions[key] }}</p>
+                {% endfor %}
+                {% for key, item in rows %}
+                    <div class="card card-body mb-2">
+                        <h3>{{ types[item.kind] }} · {{ item.slug }}</h3>
+                        <p>{{ places[item.place] }} {{ item.place == 'product' ? item.product }} · {{ item.enabled ? 'On' : 'Off' }}</p>
+                        {% if item.place == 'twig' %}
+                            <pre>{{ "{% include '@PlandalfPlugin/element.html.twig' ignore missing with {id:'" ~ key ~ "'} %}" }}</pre>
+                        {% endif %}
+                        <div>
+                            <a class="btn" href="{{ path('plandalf_admin',{channel,action:'edit',id:key}) }}">Edit</a>
+                            <a class="btn" href="{{ path('plandalf_admin',{channel,action:'delete',id:key}) }}">Delete</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}
